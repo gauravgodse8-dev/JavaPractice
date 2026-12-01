@@ -1,18 +1,12 @@
-
 public class Exceptionbank {
-    public static void main(String[] args) {
+public static void main(String[] args) {
+    BankAccount account = new BankAccount();
 
-        BankAccount account = new BankAccount();
-
-        try {
-            account.withdraw(6000);
-        }
-        catch (InsufficientBalanceException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-        catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+    try {
+        account.withdraw(6000);
+    }
+    catch (InsufficientBalanceException e) {
+        System.out.println("Error: " + e.getMessage());
     }
 }
 
@@ -26,19 +20,14 @@ class BankAccount {
     private double balance = 5000;
 
     public void withdraw(double amount) throws InsufficientBalanceException {
-
-        if (amount <= 0) {
+        if (amount <= 0){
             throw new IllegalArgumentException("Amount must be greater than zero.");
         }
-
         if (amount > balance) {
-            throw new InsufficientBalanceException(
-                "Insufficient balance. Available balance: " + balance
-            );
+            throw new InsufficientBalanceException("Insufficient balance. Available balance: " + balance);
         }
-
         balance -= amount;
-
         System.out.println("Withdrawal successful. Remaining balance: " + balance);
     }
 }
+}    
