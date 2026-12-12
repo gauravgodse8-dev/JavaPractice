@@ -15,4 +15,4 @@ public class StreamCollectDemo {
 
         System.out.println(namesStartingWithA);
     }
-}
+}      
