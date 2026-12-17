@@ -1,0 +1,122 @@
+
+### Add a new vehicle
+POST http://localhost:8080/api/vehicles
+Content-Type: application/json
+
+{
+    "brand": "Kia",
+    "model": "Seltos",
+    "vehicleType": "SUV",
+    "fuelType": "Petrol",
+    "manufacturingYear": 2025,
+    "price": 1600000.00,
+    "registrationNumber": "MH06KL1234"
+}
+
+
+### Get all vehicles
+GET http://localhost:8080/api/vehicles
+
+
+
+### Update vehicle with ID 6
+PUT http://localhost:8080/api/vehicles/6
+Content-Type: application/json
+
+{
+    "brand": "Kia",
+    "model": "Seltos",
+    "vehicleType": "SUV",
+    "fuelType": "Petrol",
+    "manufacturingYear": 2025,
+    "price": 1700000.00,
+    "registrationNumber": "MH06KL1234"
+}
+
+
+### Delete vehicle with ID 6
+DELETE http://localhost:8080/api/vehicles/6
+
+
+### Search vehicles by brand
+GET http://localhost:8080/api/vehicles/search?brand=Hyundai
+
+
+### Filter vehicles by fuel type
+GET http://localhost:8080/api/vehicles/fuel?fuelType=Petrol
+
+
+### Filter vehicles by fuel type
+GET http://localhost:8080/api/vehicles/fuel?fuelType=Petrol
+
+
+### Filter vehicles by price range
+GET http://localhost:8080/api/vehicles/price?minPrice=800000&maxPrice=1500000
+
+### Test invalid manufacturing year
+POST http://localhost:8080/api/vehicles
+Content-Type: application/json
+
+{
+    "brand": "Test",
+    "model": "Invalid Car",
+    "vehicleType": "SUV",
+    "fuelType": "Petrol",
+    "manufacturingYear": 1800,
+    "price": 900000,
+    "registrationNumber": "TEST999"
+}
+### Test valid manufacturing year
+POST http://localhost:8080/api/vehicles
+Content-Type: application/json
+
+{
+    "brand": "Toyota",
+    "model": "Innova",
+    "vehicleType": "SUV",
+    "fuelType": "Diesel",
+    "manufacturingYear": 2024,
+    "price": 1500000,
+    "registrationNumber": "TEST998"
+}
+### Test future manufacturing year
+POST http://localhost:8080/api/vehicles
+Content-Type: application/json
+
+{
+    "brand": "Test",
+    "model": "Future Car",
+    "vehicleType": "SUV",
+    "fuelType": "Petrol",
+    "manufacturingYear": 2035,
+    "price": 1000000,
+    "registrationNumber": "TEST997"
+}
+
+### Test update vehicle with invalid ID
+PUT http://localhost:8080/api/vehicles/9999
+Content-Type: application/json
+
+{
+    "brand": "Toyota",
+    "model": "Innova",
+    "vehicleType": "SUV",
+    "fuelType": "Diesel",
+    "manufacturingYear": 2024,
+    "price": 1500000,
+    "registrationNumber": "TEST996"
+}
+
+### Test update vehicle with invalid ID
+PUT http://localhost:8080/api/vehicles/9999
+Content-Type: application/json
+
+{
+    "brand": "Toyota",
+    "model": "Innova",
+    "vehicleType": "SUV",
+    "fuelType": "Diesel",
+    "manufacturingYear": 2024,
+    "price": 1500000,
+    "registrationNumber": "TEST996"
+}
